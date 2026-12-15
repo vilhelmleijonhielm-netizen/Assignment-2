@@ -1,6 +1,3 @@
-##Write three functions, one for each estimator, with the following structures
-#that implements the estimators using the formulae in Equations 1-3
-
 #Estimator 1
 #creates function
 olsFun <- function(data){
@@ -18,7 +15,7 @@ X<-cbind(vec1, x)
 # %*% mulitplies the matrices
 olsbeta<-(solve(t(X)%*%X)%*%(t(X)%*%y))
 #Extracts second row to get slope
-beta_ols<-beta[2, ]
+beta_ols<-olsbeta[2, ]
 #returns the slope
 return(beta_ols)
 }
@@ -35,7 +32,7 @@ y <- data[, 1]
 x<- data[ , 2]
 #Count amount of x-variables
 n<-length(x)
-#Creates an intercept vector with 1 as the intercept
+#Creates an intercept vector as the intercept
 vec1<-rep(1, n)
 #combines the vector with x and the one with the intercept
 X<-cbind(vec1, x)
@@ -54,12 +51,54 @@ beta_wls<-wlsbeta[2, ]
 return(beta_wls)
 }
 
+#Estimator 3
+fwlsFun <- function(data, trueVar){
+#Start to estimate error covariance matrix
+y <- data[, 1]
+#Extract the second column to get a vector of only x
+x<- data[ , 2]
+#regression to get the estimated y
+reg<-lm(y~x)
+#get residuals
+resid<-residuals(reg)
+#squared residuals 
+resid2<-resid^2
+#Count amount of x-variables
+n<-length(x)
+#Creates an intercept vector with 1 as the intercept
+vec1<-rep(1, n)
+#combines the vector with x and the one with the intercept
+X<-cbind(vec1, x)
 
-#fwlsFun <- function(data, trueVar){
-# Your code
-#return(beta_fwls)
-#}
+#estimate lambda
+lambdaequation<-log(resid2)
+lambdahat<-(solve(t(X)%*%X)%*%(t(X)%*%lambdaequation))
+lambdaest<-lambdahat[2, ]
+exponenthat<-x*lambdaest
 
+
+
+
+if (trueVar == TRUE) {
+  covariancehat <- exp(exponenthat)
+} else {
+  covariancehat <- exponenthat + 1
+}
+
+
+
+
+#Make it to be the diagonal matrix
+omegahat<-diag(covariancehat)
+#Creates a 2*1 matrix with intercept and slope. 
+fwlsbeta<-(solve(t(X)%*%solve(omegahat)%*%X)%*%t(X)%*%solve(omegahat)%*%y)
+#Extracts second row to get slope
+beta_fwls<-fwlsbeta[2, ]
+#returns the slope
+return(beta_fwls)
+}
+fwlsFun(data = testData, trueVar = TRUE)
+fwlsFun(data = testData, trueVar = FALSE)
 
   #fwlsFun(data = testData, trueVar = FALSE), use.names = F)
 
