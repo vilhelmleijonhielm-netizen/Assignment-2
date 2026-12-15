@@ -89,36 +89,3 @@ return(beta_wls)
   # Your code
   # return(Vector of four variance estimates)
 #}
-
-variancematrix<-rep
-omega<-diag(variancematrix)
-
-
-
-
-testData <- cbind( c(0.62, 0.18, 3.92, 0.80, -5.15),
-                   c(0.44, 1.49, 0.69, 0.13, 1.90) )
-
-y <- data[, 1]
-x<- data[ , 2]
-n<-length(x)
-vec1<-rep(1, n)
-X<-cbind(vec1, x)
-
-
-variancematrix<-matrix(1:n)
-
-omega<-diag(variancematrix)
-
-
-xfore<-x*lambda
-covariance<-exp(xfore)
-omega<-diag(covariance)
-
-
-
-
-
-
-is.numeric(2)
-is.numeric("hello")
