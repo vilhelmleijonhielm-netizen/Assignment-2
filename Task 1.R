@@ -1,6 +1,7 @@
 ##Write three functions, one for each estimator, with the following structures
 #that implements the estimators using the formulae in Equations 1-3
 
+#Estimator 1
 olsFun <- function(data){
 y <- data[, 1]
 x<- data[ , 2]
@@ -12,8 +13,9 @@ beta_ols<-beta[2, ]
 return(beta_ols)
 }
 
+#Estimator 2
 wlsFun <- function(data, lambda){
-is.numeric(lambda)
+if(!is.numeric(lambda)){stop("Lambda must be numeric")}
 y <- data[, 1]
 x<- data[ , 2]
 n<-length(x)
@@ -26,7 +28,7 @@ wlsbeta<-(solve(t(X)%*%solve(omega)%*%X)%*%t(X)%*%solve(omega)%*%y)
 beta_wls<-wlsbeta[2, ]
 return(beta_wls)
 }
-wlsFun(data=testData, lambda=2)
+
 
 #fwlsFun <- function(data, trueVar){
 # Your code
