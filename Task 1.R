@@ -99,26 +99,29 @@ return(beta_fwls)
 
 #Function for data generation
 DataFun <- function(n, lambda) {
+  
 #Generating the x-values
 xvalues<-runif(n, 0, 2)
+
 #Generating the errors
 #Start by calculating their variances
-varerror<-
-  # Your code
-   return( )
+#exponent for error covariance
+exponentdata<-xvalues*lambda
+#Calculate errors
+covariancedata<-exp(exponentdata)
+#Generate. rnorm uses standard deviation and not variance, therefore we have sqrt
+error<-rnorm(n, mean=0, sd=sqrt(covariancedata))
+
+#Specify beta value given in the task
+beta<-2
+
+#Calculate the y-values
+y<-beta*xvalues+error
+
+#combines y and x to a matrix
+yxmatrix<-cbind(y, xvalues)
+   return(yxmatrix)
 }
-
-
-#which generates data suitable for a simple linear regression. More
-#specifically it should generate the following:
- # xi ∼ U(0, 2),
-#εi ∼ N(0, exiλ
-#),
-#β = 2,
-#yi = βxi + εi
-#.
-
-
 
 
 
