@@ -22,7 +22,6 @@ return(beta_ols)
 
 #Estimator 2
 #creates function
-
 wlsFun <- function(data, lambda){
 #Stops if Lambda is not numeric and returns "Lambda must be numeric"
 if(!is.numeric(lambda)){stop("Lambda must be numeric")}
@@ -54,6 +53,7 @@ return(beta_wls)
 #Estimator 3
 fwlsFun <- function(data, trueVar){
 #Start to estimate error covariance matrix
+#Extract the first column to get a vector of only y
 y <- data[, 1]
 #Extract the second column to get a vector of only x
 x<- data[ , 2]
@@ -65,43 +65,37 @@ resid<-residuals(reg)
 resid2<-resid^2
 #Count amount of x-variables
 n<-length(x)
-#Creates an intercept vector with 1 as the intercept
+#Creates an intercept vector 
 vec1<-rep(1, n)
 #combines the vector with x and the one with the intercept
 X<-cbind(vec1, x)
 
 #estimate lambda
-lambdaequation<-log(resid2)
-lambdahat<-(solve(t(X)%*%X)%*%(t(X)%*%lambdaequation))
-lambdaest<-lambdahat[2, ]
-exponenthat<-x*lambdaest
+lambdares<-log(resid2)
+lambdahat2<-(solve(t(X)%*%X)%*%(t(X)%*%lambdares))
+lambdahat<-lambdahat2[2, ]
 
+#Exponent for estimated covariance error matrix
+exponenthat<-x*lambdahat
 
-
-
+#Logical argument for the function to decide covariance error matric
 if (trueVar == TRUE) {
   covariancehat <- exp(exponenthat)
 } else {
   covariancehat <- exponenthat + 1
 }
 
-
-
+#Now we estimate beta
 
 #Make it to be the diagonal matrix
 omegahat<-diag(covariancehat)
-#Creates a 2*1 matrix with intercept and slope. 
+#Creates a 2*1 matrix with intercept and slope according to FWLS equation
 fwlsbeta<-(solve(t(X)%*%solve(omegahat)%*%X)%*%t(X)%*%solve(omegahat)%*%y)
 #Extracts second row to get slope
 beta_fwls<-fwlsbeta[2, ]
 #returns the slope
 return(beta_fwls)
 }
-fwlsFun(data = testData, trueVar = TRUE)
-fwlsFun(data = testData, trueVar = FALSE)
-
-  #fwlsFun(data = testData, trueVar = FALSE), use.names = F)
-
 
 #Write a function for data generation with the structure
 #DataFun <- function(n, lambda) {
