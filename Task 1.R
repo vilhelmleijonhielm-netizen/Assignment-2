@@ -127,7 +127,9 @@ yxmatrix<-cbind(y, xvalues)
 
 #Simulation function
 SimFun <- function(n, sim_reps, seed, lambda) {
-#Preallocates vector for all four variance estimates
+#Sets a seed
+set.seed(seed)
+#Preallocates vector for all four beta estimates
 result <- matrix(NA, nrow = sim_reps, ncol = 4)
 
 #Loop for repeated simulation
@@ -149,6 +151,18 @@ result[i, 3]<-fwlsesttrue
 fwlsestfalse<-fwlsFun(simulateddata, trueVar=FALSE)
 result[i, 4]<-fwlsestfalse
 }
-#Rerurns the matrix
-   return(result)
+
+#Calculates the different variances for the estimates
+olsvar<-var(result[, 1])
+wlsvar<-var(result[, 2])
+fwlstruevar<-var(result[, 3])
+fwlsfalsevar<-var(result[, 4])
+
+#combines to the same vector
+varvector<-c(olsvar, wlsvar, fwlstruevar, fwlsfalsevar)
+
+#Rerurns the variance vector
+   return(varvector)
 }
+
+#Now on to the simulation
