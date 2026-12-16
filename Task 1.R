@@ -97,11 +97,16 @@ beta_fwls<-fwlsbeta[2, ]
 return(beta_fwls)
 }
 
-#Write a function for data generation with the structure
-#DataFun <- function(n, lambda) {
+#Function for data generation
+DataFun <- function(n, lambda) {
+#Generating the x-values
+xvalues<-runif(n, 0, 2)
+#Generating the errors
+#Start by calculating their variances
+varerror<-
   # Your code
-  # return(an n x 2 matrix or data frame)
-#}
+   return( )
+}
 
 
 #which generates data suitable for a simple linear regression. More
