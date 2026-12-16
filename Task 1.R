@@ -125,8 +125,30 @@ yxmatrix<-cbind(y, xvalues)
 
 
 
-#Write a simulation function with structure
-#SimFun <- function(n, sim_reps, seed, lambda) {
-  # Your code
-  # return(Vector of four variance estimates)
-#}
+#Simulation function
+SimFun <- function(n, sim_reps, seed, lambda) {
+#Preallocates vector for all four variance estimates
+result <- matrix(NA, nrow = sim_reps, ncol = 4)
+
+#Loop for repeated simulation
+for (i in 1:sim_reps) { 
+#Calls the data generating function to get data
+simulateddata<-DataFun(n, lambda)
+
+#Calls the OLS function and stores the estimate in the matrix previously created
+olsest<-olsFun(simulateddata)
+result[i, 1]<-olsest
+
+#Same thing for WLS and FWLS
+wlsest<-wlsFun(simulateddata, lambda)
+result[i, 2]<-wlsest
+
+fwlsesttrue<-fwlsFun(simulateddata, trueVar=TRUE)
+result[i, 3]<-fwlsesttrue
+
+fwlsestfalse<-fwlsFun(simulateddata, trueVar=FALSE)
+result[i, 4]<-fwlsestfalse
+}
+#Rerurns the matrix
+   return(result)
+}
