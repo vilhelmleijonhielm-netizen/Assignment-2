@@ -179,27 +179,24 @@ varvector<-c(olsvar, wlsvar, fwlstruevar, fwlsfalsevar)
 }
 
 #Now on to the simulation
-#SimFun <- function(n, sim_reps, seed, lambda)
-#n=25, 50, 100, 200, 400
+#Runs the simulation for all n, store the results
+n25reps1000 <- SimFun(25, 1000, 020713, 2)
 
-n25reps100<-SimFun(25, 100, 020713, 2)
-n25reps500<-SimFun(25, 500, 020713, 2)
-n25reps1000<-SimFun(25, 1000, 020713, 2)
-n25reps2000<-SimFun(25, 2000, 020713, 2)
-n25reps5000<-SimFun(25, 5000, 020713, 2)
+n50reps1000 <- SimFun(50, 1000, 020713, 2)
 
-n25reps100
-n25reps500
+n100reps1000 <- SimFun(100, 1000, 020713, 2)
+
+n200reps1000 <- SimFun(200, 1000, 020713, 2)
+
+n400reps1000 <- SimFun(400, 1000, 020713, 2)
+
+#Prints the results
 n25reps1000
-n25reps2000
-n25reps5000
 
+n50reps1000 
 
+n100reps1000 
 
-n400reps5000<-SimFun(400, 5000, 020713, 2)
-n400reps5000
+n200reps1000 
 
-
-system.time(
-  n400reps100 <- SimFun(400, 100, 020713, 2)
-)
+n400reps1000
