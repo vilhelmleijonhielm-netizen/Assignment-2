@@ -11,9 +11,12 @@ n<-length(x)
 vec1<-rep(1, n)
 #combines the vector with x and the one with the intercept
 X<-cbind(vec1, x)
+
+#transposes X so R only has to do it once.
+transX<-t(X)
 #Creates a 2*1 matrix with intercept and slope. t() transposes matrix
 # %*% mulitplies the matrices
-olsbeta<-(solve(t(X)%*%X)%*%(t(X)%*%y))
+olsbeta<-(solve(transX%*%X)%*%(transX%*%y))
 #Extracts second row to get slope
 beta_ols<-olsbeta[2, ]
 #returns the slope
@@ -42,8 +45,13 @@ exponent<-x*lambda
 covariance<-exp(exponent)
 #Make it to be the diagonal matrix
 omega<-diag(covariance)
+
+#transposes X so R only has to do it once.
+transX<-t(X)
+#inverse of omega so R only has to do it once
+invomega<-solve(omega)
 #Creates a 2*1 matrix with intercept and slope. 
-wlsbeta<-(solve(t(X)%*%solve(omega)%*%X)%*%t(X)%*%solve(omega)%*%y)
+wlsbeta<-(solve(transX%*%invomega%*%X)%*%transX%*%invomega%*%y)
 #Extracts second row to get slope
 beta_wls<-wlsbeta[2, ]
 #returns the slope
@@ -89,8 +97,13 @@ if (trueVar == TRUE) {
 
 #Make it to be the diagonal matrix
 omegahat<-diag(covariancehat)
+
+#transposes X so R only has to do it once.
+transX<-t(X)
+#inverse of omega so R only has to do it once
+invomegahat<-solve(omegahat)
 #Creates a 2*1 matrix with intercept and slope according to FWLS equation
-fwlsbeta<-(solve(t(X)%*%solve(omegahat)%*%X)%*%t(X)%*%solve(omegahat)%*%y)
+fwlsbeta<-(solve(transX%*%invomegahat%*%X)%*%transX%*%invomegahat%*%y)
 #Extracts second row to get slope
 beta_fwls<-fwlsbeta[2, ]
 #returns the slope
@@ -166,3 +179,27 @@ varvector<-c(olsvar, wlsvar, fwlstruevar, fwlsfalsevar)
 }
 
 #Now on to the simulation
+#SimFun <- function(n, sim_reps, seed, lambda)
+#n=25, 50, 100, 200, 400
+
+n25reps100<-SimFun(25, 100, 020713, 2)
+n25reps500<-SimFun(25, 500, 020713, 2)
+n25reps1000<-SimFun(25, 1000, 020713, 2)
+n25reps2000<-SimFun(25, 2000, 020713, 2)
+n25reps5000<-SimFun(25, 5000, 020713, 2)
+
+n25reps100
+n25reps500
+n25reps1000
+n25reps2000
+n25reps5000
+
+
+
+n400reps5000<-SimFun(400, 5000, 020713, 2)
+n400reps5000
+
+
+system.time(
+  n400reps100 <- SimFun(400, 100, 020713, 2)
+)
