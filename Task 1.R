@@ -200,3 +200,14 @@ n100reps1000
 n200reps1000 
 
 n400reps1000
+
+#gets them in the same table by combining the rows
+fulltable<-rbind(n25reps1000, n50reps1000, n100reps1000, n200reps1000, n400reps1000)
+
+#change names of rows and columns for a better looking table
+colnames(fulltable)<-c("OLS", "WLS", "FWLS True", "FWLS False")
+rownames(fulltable)<-c("n=25", "n=50", "n=100", "n=200", "n=400")
+
+#Prints full table
+fulltable
+
