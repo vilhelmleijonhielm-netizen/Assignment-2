@@ -211,3 +211,7 @@ rownames(fulltable)<-c("n=25", "n=50", "n=100", "n=200", "n=400")
 #Prints full table
 fulltable
 
+#Gets the code for latex
+install.packages ("knitr")
+library(knitr)
+knitr:: kable(fulltable, "latex", digits=4, caption="Variance estimates for the different estimators")
